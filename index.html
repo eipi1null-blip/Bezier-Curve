@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Curve Match</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="applet" aria-label="Curve matching applet">
+    <section class="stage" aria-label="Curve workspace">
+      <svg id="curveSvg" viewBox="0 0 1000 520" role="img" aria-label="Target curve and draggable control curve">
+        <path id="targetCurve" class="target-curve" d=""></path>
+        <g id="guideGroup" class="guide-lines">
+          <line id="guideA"></line>
+          <line id="guideB"></line>
+        </g>
+        <path id="userCurve" class="user-curve" d=""></path>
+        <g id="pointGroup"></g>
+      </svg>
+    </section>
+    <section class="controls" aria-label="Applet controls">
+      <button id="newCurveButton" type="button">Click here for a new curve</button>
+      <label class="check-control">
+        <input id="showGuides" type="checkbox" checked>
+        <span>Show guide lines</span>
+      </label>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

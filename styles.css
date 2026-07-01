@@ -1,0 +1,144 @@
+:root {
+  --ink: #3f4045;
+  --panel: #e9edf6;
+  --blue: #224995;
+  --button: #244a99;
+  --pink: #c12d63;
+  --purple: #7140a5;
+  --border: #8f8f8f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #f6f7f9;
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.applet {
+  height: 100vh;
+  min-height: 560px;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  border: 2px solid var(--border);
+  background: #ffffff;
+}
+
+.stage {
+  min-height: 0;
+  overflow: hidden;
+}
+
+#curveSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: #ffffff;
+  touch-action: none;
+}
+
+.target-curve,
+.user-curve {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.target-curve {
+  stroke: var(--pink);
+  stroke-width: 5;
+}
+
+.user-curve {
+  stroke: var(--blue);
+  stroke-width: 5.5;
+}
+
+.guide-lines line {
+  stroke: rgba(40, 42, 48, 0.86);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 12 11;
+}
+
+.control-point {
+  fill: var(--purple);
+  stroke: #14151a;
+  stroke-width: 3;
+  cursor: grab;
+}
+
+.control-point.dragging {
+  cursor: grabbing;
+}
+
+.controls {
+  min-height: 150px;
+  display: grid;
+  grid-template-columns: minmax(260px, 430px) minmax(280px, 1fr);
+  align-items: center;
+  gap: clamp(22px, 7vw, 140px);
+  padding: 22px clamp(24px, 6vw, 76px);
+  border-top: 5px solid #6379b5;
+  background: var(--panel);
+}
+
+button {
+  min-height: 50px;
+  padding: 9px 20px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--button);
+  color: #ffffff;
+  font: 800 clamp(1.15rem, 2.3vw, 2rem) Arial, Helvetica, sans-serif;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+button:hover {
+  background: #1c3f87;
+}
+
+.check-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.4rem, 3.6vw, 3.25rem);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.check-control input {
+  width: clamp(42px, 5vw, 58px);
+  height: clamp(42px, 5vw, 58px);
+  margin: 0;
+  accent-color: #6657d2;
+}
+
+@media (max-width: 760px) {
+  .controls {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .check-control {
+    white-space: normal;
+  }
+
+  #curveSvg {
+    min-height: 380px;
+  }
+}
